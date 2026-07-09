@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Debug · ATEEZ Hidden Archive</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">Debug</span>
+      <h1>FUNCTION<br/>CHECK</h1>
+      <p class="lead">This page checks Netlify Functions without Netlify Blobs.</p>
+    </section>
+    <section class="card">
+      <div class="actions"><button class="btn" onclick="run()">Run check</button><a class="btn secondary" href="/">Back home</a></div>
+      <pre id="out" style="white-space:pre-wrap;background:#090402;border:1px solid rgba(255,218,132,.25);border-radius:14px;padding:16px;overflow:auto"></pre>
+    </section>
+  </main>
+  <script>
+    async function hit(path){
+      const res = await fetch(path, {cache:'no-store'});
+      const text = await res.text();
+      return path + '\nHTTP ' + res.status + '\n' + text + '\n';
+    }
+    async function run(){
+      const out = document.getElementById('out');
+      out.textContent = 'Checking...';
+      try{ out.textContent = await hit('/api/health') + '\n' + await hit('/api/status'); }
+      catch(e){ out.textContent = 'Failed: ' + e.message; }
+    }
+    run();
+  </script>
+</body>
+</html>

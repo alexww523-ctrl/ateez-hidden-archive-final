@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ATEEZ Hidden Archive Demo</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">ATEEZ · Cowboy Archive · Demo</span>
+      <h1>HIDDEN<br/>ARCHIVE</h1>
+      <p class="lead">Every code brings ATINY closer to the next hidden reward. Generate a QR with a new code, redeem it, and watch the clip.</p>
+      <div class="actions">
+        <a class="btn" href="/qr?code=ATZ-DEMO-200">Generate demo QR</a>
+        <a class="btn secondary" href="/debug.html">Check functions</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <div class="stat">
+          <div>
+            <div class="small">Registered scans</div>
+            <div class="num" id="count">-</div>
+          </div>
+          <div class="small" id="goal">Next goal -</div>
+        </div>
+        <div class="meter"><div class="bar" id="bar"></div></div>
+        <p class="small" id="statusText">Loading status...</p>
+        <div class="reward"><div class="star">✦</div><div><b>Goal 01</b><br/><span class="small">5 scans · Hidden Photo Set</span></div></div>
+        <div class="reward"><div class="star">✦</div><div><b>Goal 02</b><br/><span class="small">10 scans · Behind Clip</span></div></div>
+        <div class="reward locked"><div class="star">✦</div><div><b>Goal 03</b><br/><span class="small">25 scans · Member Message</span></div></div>
+      </div>
+
+      <div class="card">
+        <label for="code">Change demo code</label>
+        <input id="code" value="ATZ-DEMO-200" />
+        <div class="actions">
+          <button class="btn" id="makeQr">Create QR</button>
+          <button class="btn secondary" id="goRedeem">Redeem directly</button>
+        </div>
+        <p class="small">Tip: change the number like <span class="codepill">ATZ-DEMO-201</span>, <span class="codepill">ATZ-DEMO-202</span>. Same code counts only once.</p>
+        <div class="notice">This V9 demo does not use Netlify Blobs, so it avoids the previous 500 error. It uses temporary function storage for demo testing.</div>
+      </div>
+    </section>
+  </main>
+  <script>
+    async function loadStatus(){
+      try{
+        const res = await fetch('/api/status', {cache:'no-store'});
+        const data = await res.json();
+        if(!data.ok) throw new Error(data.error || 'status failed');
+        document.getElementById('count').textContent = data.count;
+        document.getElementById('goal').textContent = 'Next goal ' + data.nextGoal;
+        document.getElementById('bar').style.width = data.progress + '%';
+        document.getElementById('statusText').textContent = data.count + ' / ' + data.nextGoal + ' scans · ' + data.progress + '% complete';
+      } catch(e){
+        document.getElementById('statusText').textContent = 'Functions not connected. Open /debug.html to check health/status.';
+      }
+    }
+    function clean(v){ return (v || '').trim().toUpperCase().replace(/[^A-Z0-9-]/g,'') || 'ATZ-DEMO-200'; }
+    document.getElementById('makeQr').onclick = () => { location.href = '/qr?code=' + encodeURIComponent(clean(document.getElementById('code').value)); };
+    document.getElementById('goRedeem').onclick = () => { location.href = '/redeem?code=' + encodeURIComponent(clean(document.getElementById('code').value)); };
+    loadStatus();
+  </script>
+</body>
+</html>

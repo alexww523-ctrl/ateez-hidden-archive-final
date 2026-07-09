@@ -1,0 +1,44 @@
+:root{
+  --bg:#110905;
+  --paper:#f4d88d;
+  --paper2:#d49a45;
+  --ink:#1a0f09;
+  --brown:#5c2e16;
+  --gold:#f6c85f;
+  --red:#9b2e1c;
+  --cream:#fff1c8;
+  --line:rgba(255,232,172,.28);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 50% 5%,#3a1b10 0,#1a0d07 42%,#090402 100%);color:var(--cream)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 12px),repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 2px,transparent 2px 9px);mix-blend-mode:overlay}
+a{color:var(--gold)}
+.wrap{width:min(960px,92vw);margin:0 auto;padding:38px 0 56px}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:rgba(0,0,0,.25);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#ffe9aa}
+.hero{position:relative;overflow:hidden;margin-top:18px;border:1px solid rgba(255,218,132,.36);border-radius:30px;background:linear-gradient(145deg,rgba(101,45,20,.78),rgba(22,10,5,.92));box-shadow:0 28px 80px rgba(0,0,0,.45);padding:34px}
+.hero:before{content:"✦";position:absolute;right:30px;top:20px;font-size:120px;opacity:.08;color:var(--gold)}
+h1{font-size:clamp(44px,8vw,94px);line-height:.88;margin:14px 0 16px;letter-spacing:-.06em;text-transform:uppercase;text-shadow:0 2px 0 #000}
+.lead{font-size:20px;line-height:1.55;max-width:720px;color:#ffe7aa;margin:0 0 22px}
+.card{border:1px solid rgba(255,218,132,.28);border-radius:22px;background:rgba(12,5,2,.58);padding:24px;margin-top:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding:24px}h1{font-size:48px}}
+.stat{display:flex;justify-content:space-between;gap:16px;align-items:end;border-bottom:1px dashed rgba(255,218,132,.3);padding-bottom:12px;margin-bottom:14px}
+.stat .num{font-size:42px;font-weight:900;color:var(--gold);letter-spacing:-.04em}
+.meter{height:18px;border:1px solid rgba(255,218,132,.35);background:#2a150b;border-radius:999px;overflow:hidden}
+.bar{height:100%;width:0%;background:linear-gradient(90deg,#ffcb57,#e25b2f);border-radius:999px;transition:width .4s ease}
+.small{font-family:Arial,sans-serif;color:#d9bd82;font-size:14px;line-height:1.55}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border:1px solid rgba(255,218,132,.5);border-radius:999px;background:linear-gradient(180deg,#f6c85f,#c87925);color:#1a0f09;text-decoration:none;font-family:Arial,sans-serif;font-weight:800;padding:0 20px;cursor:pointer;box-shadow:0 8px 0 #5b2b12,0 18px 30px rgba(0,0,0,.35)}
+.btn.secondary{background:transparent;color:var(--cream);box-shadow:none}
+.btn:active{transform:translateY(2px);box-shadow:0 6px 0 #5b2b12}
+input{width:100%;min-height:48px;border:1px solid rgba(255,218,132,.45);border-radius:14px;background:#170b05;color:#fff3cf;padding:0 14px;font-size:16px;outline:none;font-family:Arial,sans-serif;text-transform:uppercase}
+label{display:block;margin-bottom:8px;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#f2ce77}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.reward{display:flex;gap:14px;align-items:center;padding:13px;border:1px solid rgba(255,218,132,.22);border-radius:16px;background:rgba(255,228,166,.06);margin-top:10px}
+.reward .star{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(246,200,95,.16);color:var(--gold);font-size:22px;border:1px solid rgba(246,200,95,.35)}
+.reward.locked{opacity:.55}
+.qrbox{display:grid;place-items:center;background:var(--cream);border-radius:24px;padding:24px;margin:18px auto;max-width:360px;box-shadow:0 18px 0 rgba(0,0,0,.22)}
+.qrbox img{width:100%;height:auto;display:block}
+.video-wrap{margin-top:20px;border:1px solid rgba(255,218,132,.35);border-radius:24px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+video{width:100%;display:block;background:#000}
+.notice{padding:12px 14px;border-left:4px solid var(--gold);background:rgba(246,200,95,.12);border-radius:10px;font-family:Arial,sans-serif;line-height:1.55}
+.codepill{display:inline-block;border:1px dashed rgba(255,218,132,.45);border-radius:999px;padding:8px 12px;color:#fff0bc;font-family:Arial,sans-serif;background:rgba(0,0,0,.25)}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ATEEZ QR Demo</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">Hidden Stage Pass QR</span>
+      <h1>SCAN<br/>THE PASS</h1>
+      <p class="lead">Scan this QR with your phone. It will open the redeem page, register the code, and play the same demo video.</p>
+    </section>
+    <section class="card">
+      <p class="small">Code</p>
+      <p class="codepill" id="codeText"></p>
+      <div class="qrbox"><img id="qr" alt="QR Code" /></div>
+      <div class="actions">
+        <a class="btn" id="redeemLink">Open redeem page</a>
+        <a class="btn secondary" href="/">Back home</a>
+      </div>
+      <p class="small" id="target"></p>
+    </section>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const code = (params.get('code') || 'ATZ-DEMO-200').trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');
+    const redeemUrl = new URL('/redeem?code=' + encodeURIComponent(code), location.origin).href;
+    document.getElementById('codeText').textContent = code;
+    document.getElementById('target').textContent = redeemUrl;
+    document.getElementById('redeemLink').href = redeemUrl;
+    document.getElementById('qr').src = 'https://api.qrserver.com/v1/create-qr-code/?size=560x560&margin=16&data=' + encodeURIComponent(redeemUrl);
+  </script>
+</body>
+</html>

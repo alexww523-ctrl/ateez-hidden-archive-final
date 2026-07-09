@@ -1,0 +1,6 @@
+/api/status /.netlify/functions/status 200
+/api/redeem /.netlify/functions/redeem 200
+/api/health /.netlify/functions/health 200
+/qr /qr.html 200
+/redeem /redeem.html 200
+/watch /watch.html 200

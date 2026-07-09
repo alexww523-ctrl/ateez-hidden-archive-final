@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Redeem · ATEEZ Hidden Archive</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">Hidden Stage Pass</span>
+      <h1>REDEEM<br/>THE CODE</h1>
+      <p class="lead">Register your pass. If the code is new, the global demo count goes up by one. Then the same video plays below.</p>
+    </section>
+    <section class="card">
+      <p class="small">Redeem code</p>
+      <p class="codepill" id="codeText"></p>
+      <div class="actions">
+        <button class="btn" id="redeemBtn">Register code & watch</button>
+        <a class="btn secondary" href="/">Back home</a>
+      </div>
+      <p class="notice" id="result">Ready to redeem.</p>
+      <div id="videoArea" style="display:none" class="video-wrap">
+        <video id="video" src="/assets/ateez-demo-video.mp4" controls playsinline preload="metadata"></video>
+      </div>
+    </section>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const code = (params.get('code') || 'ATZ-DEMO-200').trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');
+    document.getElementById('codeText').textContent = code;
+    async function redeem(){
+      const btn = document.getElementById('redeemBtn');
+      btn.disabled = true;
+      document.getElementById('result').textContent = 'Registering...';
+      try{
+        const res = await fetch('/api/redeem', { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({code}) });
+        const data = await res.json();
+        if(!data.ok) throw new Error(data.error || 'Redeem failed');
+        const msg = data.alreadyRedeemed ? 'This code was already redeemed. Count stays at ' : 'Code registered. Count is now ';
+        document.getElementById('result').textContent = msg + data.count + '. Next goal: ' + data.nextGoal + ' scans.';
+        document.getElementById('videoArea').style.display = 'block';
+        const video = document.getElementById('video');
+        video.play().catch(()=>{});
+      } catch(e){
+        document.getElementById('result').textContent = 'Redeem failed: ' + e.message + ' · Open /debug.html to check functions.';
+        btn.disabled = false;
+      }
+    }
+    document.getElementById('redeemBtn').onclick = redeem;
+  </script>
+</body>
+</html>
